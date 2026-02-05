@@ -47,11 +47,11 @@ class FacetsParam(ParamInterpreter):
 
         filters = list(self._filters.values())
 
-        post_filter = filters[0]
+        filter = filters[0]
         for f in filters[1:]:
-            post_filter &= f
+            filter &= f
 
-        return search.post_filter(post_filter)
+        return search.filter(filter)
 
     def aggregate(self, search):
         """Add aggregations representing the facets."""
